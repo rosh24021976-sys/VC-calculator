@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Калькулятор продукции компании Аксиом">
+  <title>Аксиом | Калькулятор продукции</title>
+  <link rel="stylesheet" href="../assets/css/calculator.css">
+</head>
+<body>
+  <main class="container">
+    <div class="top">
+      <div>
+        <h1>Калькулятор продукции Аксиом</h1>
+        <p class="muted">Добавляйте товары в корзину и формируйте черновик заказа.</p>
+      </div>
+      <a class="link" href="../index.html">На главную</a>
+    </div>
+
+    <input class="search" id="search" type="text" placeholder="Поиск товара...">
+    <div class="products" id="productList"></div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Товар</th>
+          <th>Цена</th>
+          <th>Количество</th>
+          <th>Сумма</th>
+          <th>Удалить</th>
+        </tr>
+      </thead>
+      <tbody id="cart"></tbody>
+    </table>
+
+    <p class="empty" id="emptyHint">Корзина пока пустая.</p>
+
+    <div class="toolbar">
+      <div class="total">Итого: <span id="total">0</span> ₽</div>
+      <div>
+        <button class="secondary" id="copyOrderBtn" type="button">Скопировать заказ</button>
+        <button class="danger" id="clearBtn" type="button">Очистить</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/js/calculator.js"></script>
+</body>
+</html>
