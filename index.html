@@ -1,50 +1,328 @@
-<!doctype html>
+ !doctype html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="refresh" content="0; url=pages/calculator.html">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Сайт компании Аксиом: приветственный лендинг и калькулятор продукции">
-  <title>Аксиом | Продукция и калькулятор заказа</title>
-  <link rel="stylesheet" href="assets/css/main.css">
+  <title>Переход в калькулятор</title>
 </head>
 <body>
-  <main class="page">
-    <section class="hero">
-      <p class="pill">Официальный мини-сайт</p>
-      <h1>Добро пожаловать в каталог продукции компании Аксиом</h1>
-      <p class="hero-text">
-        Подберите нужные позиции за пару минут: откройте калькулятор, соберите заказ и получите итоговую сумму.
-      </p>
-      <div class="actions">
-        <a class="button button-primary" href="pages/calculator.html">Открыть калькулятор</a>
-        <a class="button" href="#about">О проекте</a>
-      </div>
-    </section>
-
-    <section class="features" aria-label="Преимущества">
-      <article class="card">
-        <h2>Быстрый старт</h2>
-        <p>Проект работает без сборки: достаточно открыть `index.html` в браузере.</p>
-      </article>
-      <article class="card">
-        <h2>Готовый функционал</h2>
-        <p>Поиск, добавление товаров, изменение количества и автоматический пересчёт итоговой суммы.</p>
-      </article>
-      <article class="card">
-        <h2>Удобная структура</h2>
-        <p>Отдельные папки для страниц, стилей и скриптов — проект легче поддерживать и развивать.</p>
-      </article>
-    </section>
-
-    <section class="about card" id="about">
-      <h2>Что уже есть в проекте</h2>
-      <ul>
-        <li>Приветственный лендинг для первого экрана.</li>
-        <li>Отдельная страница калькулятора с корзиной.</li>
-        <li>Сохранение корзины в браузере между перезагрузками.</li>
-      </ul>
-    </section>
-  </main>
+  <p>Если переход не выполнился автоматически, откройте <a href="pages/calculator.html">калькулятор</a>.</p>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Калькулятор продукции компании Аксиом</title>
 
+<style>
+
+body{
+font-family:Arial;
+padding:40px;
+display:flex;
+justify-content:center;
+min-height:100vh;
+position:relative;
+color:#eaf3ff;
+background:
+radial-gradient(circle at 12% 18%, rgba(0,168,255,0.22), transparent 40%),
+radial-gradient(circle at 88% 12%, rgba(39,174,96,0.14), transparent 32%),
+radial-gradient(circle at 72% 86%, rgba(0,168,255,0.12), transparent 40%),
+linear-gradient(135deg, #04112b, #0a2a5a);
+}
+
+/* Фон с элементами автохимии (бутылочки/капли) */
+body::before{
+content:'';
+position:fixed;
+inset:0;
+pointer-events:none;
+background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='160'%20height='160'%20viewBox='0%200%20160%20160'%3E%3Cg%20fill='none'%20stroke='%2300a8ff'%20stroke-width='3'%20stroke-linecap='round'%20opacity='0.7'%3E%3Cpath%20d='M60,12h20v16l6,10v90H54V38l6,-10z'/%3E%3Cpath%20d='M20,24h18v14l6,10v82H14v-82l6,-10z'/%3E%3Cpath%20d='M120,32h20v16l6,10v70H114V58l6,-10z'/%3E%3C/g%3E%3Cg%20fill='none'%20stroke='%2327ae60'%20stroke-width='3'%20stroke-linecap='round'%20opacity='0.65'%3E%3Cpath%20d='M100,78c12,-18,12,18,0,0z'/%3E%3Cpath%20d='M40,98c10,-15,10,15,0,0z'/%3E%3C/g%3E%3C/svg%3E");
+background-repeat:repeat;
+background-size:160px 160px;
+opacity:0.10;
+filter:saturate(1.2);
+}
+
+.container{
+width:900px;
+background:rgba(6, 22, 50, 0.88);
+color:#eaf3ff;
+padding:30px;
+border-radius:10px;
+box-shadow:0 18px 40px rgba(0,0,0,0.45);
+border:1px solid rgba(120, 170, 255, 0.22);
+backdrop-filter: blur(6px);
+}
+
+h1{
+text-align:center;
+margin-bottom:20px;
+color:#cfe4ff;
+}
+
+.search{
+width:100%;
+padding:10px;
+margin-bottom:15px;
+border:1px solid rgba(150, 195, 255, 0.25);
+background:rgba(3, 14, 34, 0.35);
+color:#eaf3ff;
+border-radius:8px;
+}
+.search::placeholder{
+color:rgba(234, 243, 255, 0.65);
+}
+
+.products{
+max-height:300px;
+overflow:auto;
+border:1px solid rgba(150, 195, 255, 0.22);
+background:rgba(3, 14, 34, 0.20);
+padding:10px;
+}
+
+.product{
+display:flex;
+justify-content:space-between;
+padding:6px;
+border-bottom:1px solid rgba(150, 195, 255, 0.12);
+}
+
+.product button{
+background:#27ae60;
+color:white;
+border:none;
+padding:5px 10px;
+cursor:pointer;
+border-radius:4px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+table th, table td{
+border:1px solid rgba(150, 195, 255, 0.18);
+padding:8px;
+text-align:center;
+color:#eaf3ff;
+}
+
+.total{
+font-size:22px;
+font-weight:bold;
+text-align:right;
+margin-top:15px;
+color:#ffffff;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Калькулятор продукции компании Аксиом</h1>
+
+<input class="search" id="search" placeholder="Поиск товара..." onkeyup="searchProduct()">
+
+<div class="products" id="productList"></div>
+
+<table>
+
+<thead>
+<tr>
+<th>Товар</th>
+<th>Цена</th>
+<th>Количество</th>
+<th>Сумма</th>
+<th>Удалить</th>
+</tr>
+</thead>
+
+<tbody id="cart"></tbody>
+
+</table>
+
+<div class="total">
+Итого: <span id="total">0</span> ₽
+</div>
+
+</div>
+
+<script>
+
+/* ===========================
+   СПИСОК ТОВАРОВ
+=========================== */
+
+const products = [
+
+{name:"Бесконтактный шампунь 1:40-1:60",price:1873},
+{name:"Бесконтактный шампунь 1:70-1:100",price:2206},
+{name:"Бесконтактный шампунь 1:30-1:50",price:1522},
+{name:"Смазка многофункциональная 5л",price:4949},
+{name:"Жидкость промывки бензиновых систем",price:1174},
+{name:"Жидкость промывки дизельных систем",price:969},
+{name:"Силиконовая смазка",price:2285},
+{name:"Промывка двигателя",price:361},
+{name:"Антифриз зелёный G11 1 кг",price:369},
+{name:"Антифриз красный G12 1 кг",price:373},
+{name:"Антифриз зелёный G11 5 кг",price:1634},
+{name:"Антифриз красный G12 5 кг",price:1645},
+{name:"Размораживатель стекол",price:429},
+{name:"Чернитель шин",price:598},
+{name:"Очиститель кондиционера",price:455},
+{name:"Очиститель стекол",price:314},
+{name:"Полироль пластика",price:642}
+
+];
+
+/* ===========================
+   ЗАГРУЗКА ТОВАРОВ
+=========================== */
+
+function loadProducts(){
+
+let list=document.getElementById("productList");
+
+list.innerHTML="";
+
+products.forEach((p,i)=>{
+
+let div=document.createElement("div");
+
+div.className="product";
+
+div.innerHTML=
+p.name+" — "+p.price+" ₽ <button onclick='addProduct("+i+")'>Добавить</button>";
+
+list.appendChild(div);
+
+});
+
+}
+
+loadProducts();
+
+
+/* ===========================
+   ПОИСК
+=========================== */
+
+function searchProduct(){
+
+let text=document.getElementById("search").value.toLowerCase();
+
+let list=document.getElementById("productList");
+
+list.innerHTML="";
+
+products.forEach((p,i)=>{
+
+if(p.name.toLowerCase().includes(text)){
+
+let div=document.createElement("div");
+
+div.className="product";
+
+div.innerHTML=
+p.name+" — "+p.price+" ₽ <button onclick='addProduct("+i+")'>Добавить</button>";
+
+list.appendChild(div);
+
+}
+
+});
+
+}
+
+
+/* ===========================
+   КОРЗИНА
+=========================== */
+
+let total=0;
+
+function addProduct(index){
+
+let product=products[index];
+
+let qty=1;
+
+let sum=product.price*qty;
+
+total+=sum;
+
+document.getElementById("total").innerText=total;
+
+let table=document.getElementById("cart");
+
+let row=table.insertRow();
+
+row.insertCell(0).innerText=product.name;
+row.insertCell(1).innerText=product.price+" ₽";
+row.insertCell(2).innerText=qty;
+row.insertCell(3).innerText=sum+" ₽";
+
+let del=document.createElement("button");
+
+del.innerText="X";
+
+del.onclick=function(){
+
+table.deleteRow(row.rowIndex-1);
+
+total-=sum;
+
+document.getElementById("total").innerText=total;
+
+}
+
+row.insertCell(4).appendChild(del);
+
+}
+
+
+/* ===========================
+   TELEGRAM
+=========================== */
+
+function sendTelegram(){
+
+return;
+
+let rows=document.querySelectorAll("#cart tr");
+
+let message="Новый заказ:%0A";
+
+rows.forEach(row=>{
+
+let name=row.cells[0].innerText;
+let qty=row.cells[2].innerText;
+
+message+=name+" - "+qty+" шт%0A";
+
+});
+
+message+="Итого: "+total+" ₽";
+
+let token="ВАШ_BOT_TOKEN";
+let chat_id="ВАШ_CHAT_ID";
+
+let url="https://api.telegram.org/bot"+token+"/sendMessage?chat_id="+chat_id+"&text="+message;
+
+fetch(url).then(()=>alert("Заказ отправлен"));
+
+}
+
+</script>
+
+</body>
+</html> 
